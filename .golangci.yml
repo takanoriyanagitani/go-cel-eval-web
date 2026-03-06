@@ -1,0 +1,54 @@
+version: "2"
+
+linters:
+
+  default: all
+
+  disable:
+    - wsl
+    - wsl_v5
+    - ireturn
+    - nlreturn
+    - revive
+    - mnd
+    - wrapcheck
+    - nonamedreturns
+    - forbidigo
+    - tagliatelle
+
+  settings:
+
+    depguard:
+      rules:
+        main:
+          files:
+            - $all
+          allow:
+            - $gostd
+            - github.com/google/cel-go/cel
+            - github.com/google/cel-go/ext
+            - github.com/google/cel-go/common/types/ref
+            - github.com/takanoriyanagitani/go-cel-eval-web
+          deny:
+            - pkg: unsafe
+
+    nolintlint:
+      require-specific: true
+      require-explanation: true
+      allow-unused: false
+      allow-no-explanation:
+        - gochecknoglobals
+
+    govet:
+      enable-all: true
+      disable:
+      - fieldalignment
+
+    staticcheck:
+      checks:
+      - all
+      - -QF1011
+      - -QF1008
+      - -ST1017
+      - -ST1023
+      - -ST1000
